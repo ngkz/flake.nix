@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage {
     "minipro-tui"
   ];
   # Same workspace and Cargo.lock as cli.nix, hence the identical vendor hash.
-  cargoHash = "sha256-rEyhATgGUQT5ZTqyj/LDt9sH0nVDWv8wvhHDm5lNljQ=";
+  cargoHash = "sha256-c+YizjHyw6+VvneVzPxmnLH+1I5YATEIyTRldAKCq1Q=";
   # Skip the core/CLI unit tests, they are covered by the CLI package.
   cargoTestFlags = [
     "--bin"

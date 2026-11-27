@@ -49,8 +49,8 @@ let
   # Upstream reads these from git, which the release tarball does not ship.
   # They are purely informational: `llama-server --version`, `/props`, and the web UI.
   # update.sh fills these from the release's nightly-tag.txt asset and tag commit.
-  buildNumber = "12359";
-  buildCommit = "b1b770d";
+  buildNumber = "12774";
+  buildCommit = "1715275";
 
   # It's necessary to consistently use backendStdenv when building with CUDA support,
   # otherwise we get libstdc++ errors downstream.
@@ -88,7 +88,7 @@ let
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "llama-cpp";
-  version = "1.0.0";
+  version = "1.1.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -102,7 +102,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     owner = "ggml-org";
     repo = "llama.cpp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aYziwYzK9Zj7sopAEsrANhMGs4BO0F2g0cDCGmYLxDA=";
+    hash = "sha256-0O3An2dgjy3HGF6T3ZDiEPwnv26+6B8os7htE6ocG8I=";
   };
 
   patches = [ ];
@@ -125,7 +125,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   ];
 
   depsBuildBuild = optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-    # llama-ui-embed under tools/ui needs a host compiler
+    # ggml-vulkan compiles its shaders with a host compiler
     buildCc
   ];
 
@@ -137,8 +137,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     ++ optionals vulkanSupport vulkanBuildInputs
     ++ [ openssl ];
 
-  npmRoot = "tools/ui";
-  npmDepsHash = "sha256-0OJIueUN5oD/V2NtVcXTiRW59u2tJIG3OxW8aJ8JDBY=";
+  # `ui/apps/chat` is the chat app CMake embeds into llama-server. Its built
+  # assets under `dist/` win over the Hugging Face download in
+  # `scripts/ui-assets.cmake`, which cannot run in the sandbox.
+  npmRoot = "ui/apps/chat";
+  npmDepsHash = "sha256-5NCbd2NT4xSo5dCaLndj/FVorm82fUN3iv1BTwurMy4=";
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src patches;

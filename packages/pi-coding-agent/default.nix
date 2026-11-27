@@ -10,14 +10,14 @@
 }:
 buildNpmPackage (finalAttrs: {
   pname = "pi-coding-agent";
-  version = "1.6.0";
+  version = "1.7.0";
 
   src = fetchzip {
     url = "https://github.com/earendil-works/pi/releases/download/v${finalAttrs.version}/pi-${finalAttrs.version}-source.tar.gz";
-    hash = "sha256-WF+osaM1XnOnlkoqHDtR1O5Oyom7wqpSos3c5izy5bY=";
+    hash = "sha256-9fz0YHSCRSN2awvCYyXaObY+/2B/qG7kjE0uvs1dd44=";
   };
 
-  npmDepsHash = "sha256-V7fRy44X50tqfFewWQ/k5UjvUt+AoMOZkTw/v0bib6o=";
+  npmDepsHash = "sha256-ca1P7AdtYPeJ77N9qjLXCav5ZwcNxrANm+qrybmdtiI=";
 
   npmWorkspace = "packages/coding-agent";
 

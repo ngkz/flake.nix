@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage {
     "--bin"
     "minipro"
   ];
-  cargoHash = "sha256-rEyhATgGUQT5ZTqyj/LDt9sH0nVDWv8wvhHDm5lNljQ=";
+  cargoHash = "sha256-c+YizjHyw6+VvneVzPxmnLH+1I5YATEIyTRldAKCq1Q=";
 
   # minipro-core resolves the chip database through
   # option_env!("SHARE_INSTDIR"), so the store path is baked in at compile
