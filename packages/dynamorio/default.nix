@@ -14,13 +14,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "dynamorio";
-  version = "11.92.20777";
+  version = "11.92.20784";
 
   src = fetchFromGitHub {
     owner = "DynamoRIO";
     repo = "dynamorio";
     rev = "cronbuild-${finalAttrs.version}";
-    hash = "sha256-TsIDJsKBhzAZFpjevZjcMsv5apiUVb5PmgPTfAZdoho=";
+    hash = "sha256-qH50tWGasfk3OkFXptvMrAppAQs47ke96ysD+5gJojk=";
     fetchSubmodules = true;
   };
 
