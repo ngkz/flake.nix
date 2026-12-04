@@ -94,13 +94,13 @@ let
 in
 stdenv.mkDerivation {
   pname = "gef-bata";
-  version = "0-unstable-2026-12-03";
+  version = "0-unstable-2026-12-04";
 
   src = fetchFromGitHub {
     owner = "bata24";
     repo = "gef";
-    rev = "8186775207c63e3b28f6ebe1f205975109c9fb26";
-    hash = "sha256-4wAP1xuKGYtCzHfWXFx+dNoIb2qsG3uBGxuCnzcpWCM=";
+    rev = "9850ff71c8427864de4b2459383f18dc56e8f445";
+    hash = "sha256-Pfi+Y2YeC1YcPotRInoOxKASB9URSN7T0e3mz4NIRFM=";
   };
 
   dontBuild = true;
