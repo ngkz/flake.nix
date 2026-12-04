@@ -22,18 +22,18 @@ let
 in
 rustPlatform.buildRustPackage {
   pname = "crosvm";
-  version = "0-unstable-2026-11-17";
+  version = "0-unstable-2026-12-03";
 
   src = fetchgit {
     url = "https://chromium.googlesource.com/chromiumos/platform/crosvm";
-    rev = "0a421aff7436e6363c5856bbe537bcbb0b8d7db1";
-    hash = "sha256-RFHogbpE070RG4Amvh+7PxvNZkIHZWl1ZXLB6cKBOTE=";
+    rev = "7003484ec8fd12e90f514dc5bd71c629ffcdc427";
+    hash = "sha256-Ysl8kLaNp2jjEAxBemRIH5IvvUbukH8M6UV3L2IQOpk=";
     fetchSubmodules = true;
   };
 
   separateDebugInfo = true;
 
-  cargoHash = "sha256-if2T2y5l8zWW55RkCujClQwJeUSkUzZjOrP/WZ5xMsc=";
+  cargoHash = "sha256-AJMSmYt6RSSdsqSaWrr5NxBdcY34q8MhhEJnCe0k9FM=";
 
   nativeBuildInputs = [
     pkg-config

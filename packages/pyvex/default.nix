@@ -17,7 +17,7 @@
 
 buildPythonPackage rec {
   pname = "pyvex";
-  version = "10.0.7";
+  version = "10.0.8";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -25,16 +25,22 @@ buildPythonPackage rec {
     repo = "pyvex";
     tag = "v${version}";
     fetchSubmodules = true;
-    hash = "sha256-uBorm371eTLDbjN+wS8+C4SNiy09q5dYLuJLUqW5+rw=";
+    hash = "sha256-Ths+osivSyEYjd0oO364Rw8aLhTJjLJ9TPWuavUnE90=";
   };
 
   build-system = [ scikit-build-core ];
 
   # nixpkgs ships scikit-build-core 0.11.x; upstream pins ~=1.0.2 but 0.11
   # builds pyvex fine. Relax the pin so the no-isolation build env is happy.
+  # Upstream also moved the version metadata to [[tool.dynamic-metadata]], which
+  # only scikit-build-core >= 1.2 reads: 0.11 leaves the wheel version at 0.0.0,
+  # so keep the 0.11-era [tool.scikit-build.metadata.version] table.
+  # XXX drop this patch when nixpkgs ships scikit-build-core >= 1.2
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail 'scikit-build-core ~= 1.0.2' 'scikit-build-core'
+      --replace-fail 'scikit-build-core ~= 1.0.2' 'scikit-build-core' \
+      --replace-fail '[[tool.dynamic-metadata]]' '[tool.scikit-build.metadata.version]' \
+      --replace-fail 'field = "version"' ""
   '';
 
   nativeBuildInputs = [
