@@ -26,8 +26,8 @@ rustPlatform.buildRustPackage {
 
   src = fetchgit {
     url = "https://chromium.googlesource.com/chromiumos/platform/crosvm";
-    rev = "ff538d4cf6ddda2aa85e2e8278832671a936fb57";
-    hash = "sha256-Q10gZAb+Dstkx4/RUo2p0LzzSh118sr+V9sy/+n6+Sg=";
+    rev = "2fcb34b3564df2e9a28ab17e1ad550233b32f11c";
+    hash = "sha256-qvGZF/s4btd981AwvVeF00YhUhcIBPCD1ZFlDF8j6/c=";
     fetchSubmodules = true;
   };
 
