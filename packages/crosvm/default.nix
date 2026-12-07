@@ -22,12 +22,12 @@ let
 in
 rustPlatform.buildRustPackage {
   pname = "crosvm";
-  version = "0-unstable-2026-12-04";
+  version = "0-unstable-2026-12-07";
 
   src = fetchgit {
     url = "https://chromium.googlesource.com/chromiumos/platform/crosvm";
-    rev = "2fcb34b3564df2e9a28ab17e1ad550233b32f11c";
-    hash = "sha256-qvGZF/s4btd981AwvVeF00YhUhcIBPCD1ZFlDF8j6/c=";
+    rev = "7d5064d3bed1bbee69d67579df143c21c3cbbb12";
+    hash = "sha256-TqxUm1J0aMlZ1GMX8EH6WvtPw2CT7uvo6hEJPjUT+uI=";
     fetchSubmodules = true;
   };
 
