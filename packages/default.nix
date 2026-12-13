@@ -47,7 +47,6 @@ rec {
     };
   };
   r8152 = pkgs.callPackage ./r8152 { };
-  ryzen-smu = pkgs.callPackage ./ryzen-smu { };
   ghidra-cli = pkgs.callPackage ./ghidra-cli { };
   ghidra-decomp2dbg = pkgs.callPackage ./ghidra-decomp2dbg { };
   ghidra-rpc = pkgs.python3Packages.callPackage ./ghidra-rpc {
