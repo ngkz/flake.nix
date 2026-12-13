@@ -2,11 +2,15 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  kernel,
+  linuxPackages,
+  kernel ? linuxPackages.kernel,
+  kernelModuleMakeFlags ? linuxPackages.kernelModuleMakeFlags,
 }:
 let
   upstreamVersion = "0.1.7";
   version = "${upstreamVersion}-unstable-2026-08-15";
+
+  kdir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
 
   ## Upstream has not been merging PRs.
   ## Nixpkgs maintainers are providing a
@@ -45,19 +49,24 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
-  makeFlags = [
-    "TARGET=${kernel.modDirVersion}"
-    "KERNEL_BUILD=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-    "CC=${stdenv.cc.targetPrefix}cc"
+  # Install through kbuild's modules_install, which signs the module and
+  # writes the .ko.cer the module aggregator merges. Pass the same kernel
+  # here as to the build: kernelModuleMakeFlags pins the kernel build dir.
+  makeFlags = kernelModuleMakeFlags ++ [
+    "KERNEL_BUILD=${kdir}"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+    "INSTALL_MOD_DIR=kernel/drivers/ryzen_smu"
   ];
+  buildFlags = [ "modules" ];
+  installFlags = [
+    "-C"
+    kdir
+    "M=$(PWD)"
+  ];
+  installTargets = [ "modules_install" ];
 
-  installPhase = ''
-    runHook preInstall
-
-    install ryzen_smu.ko -Dm444 -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/ryzen_smu
+  postInstall = ''
     install ${monitor-cpu}/bin/monitor_cpu -Dm755 -t $out/bin
-
-    runHook postInstall
   '';
 
   meta = {

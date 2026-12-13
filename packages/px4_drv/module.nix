@@ -2,11 +2,14 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  kernel,
+  linuxPackages,
+  kernel ? linuxPackages.kernel,
+  kernelModuleMakeFlags ? linuxPackages.kernelModuleMakeFlags,
 }:
 
 let
   srcinfo = import ./src.nix { inherit fetchFromGitHub; };
+  kdir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
 in
 stdenv.mkDerivation rec {
   pname = "px4_drv-module-${version}-${kernel.version}";
@@ -16,7 +19,21 @@ stdenv.mkDerivation rec {
 
   sourceRoot = "${src.name}/driver";
 
+  # Install through kbuild's modules_install, which signs the module and
+  # writes the .ko.cer the module aggregator merges.
+  makeFlags = kernelModuleMakeFlags ++ [
+    "-C"
+    kdir
+    "M=$(PWD)"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+    "INSTALL_MOD_DIR=misc"
+  ];
+
+  # The Makefile default target builds the bare .ko without writing
+  # modules.order, which modules_install installs from.
   buildPhase = ''
+    runHook preBuild
+
     echo <<'EOS' >revision.h
       // revision.h
 
@@ -29,12 +46,12 @@ stdenv.mkDerivation rec {
 
       #endif
     EOS
-    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build M=$PWD modules
+    make $makeFlags modules
+
+    runHook postBuild
   '';
 
-  installPhase = ''
-    install -D px4_drv.ko $out/lib/modules/${kernel.modDirVersion}/misc/px4_drv.ko
-  '';
+  installTargets = [ "modules_install" ];
 
   meta = with lib; {
     description = "Unofficial Linux / Windows (WinUSB) driver for PLEX PX4/PX5/PX-MLT series ISDB-T/S receivers";

@@ -11,6 +11,7 @@
 }:
 let
   inherit (import ./src.nix { inherit fetchFromGitHub; }) version src;
+  kdir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
 in
 stdenv.mkDerivation rec {
   pname = "strixec-module";
@@ -24,17 +25,20 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
   # Upstream Makefile defaults KDIR to the headers of the running kernel.
+  # Install through kbuild's modules_install, which signs the module and
+  # writes the .ko.cer the module aggregator merges.
   makeFlags = kernelModuleMakeFlags ++ [
-    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "KDIR=${kdir}"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+    "INSTALL_MOD_DIR=extra"
   ];
 
-  installPhase = ''
-    runHook preInstall
-
-    install -Dm444 strixec.ko -t $out/lib/modules/${kernel.modDirVersion}/extra
-
-    runHook postInstall
-  '';
+  installFlags = [
+    "-C"
+    kdir
+    "M=$(PWD)"
+  ];
+  installTargets = [ "modules_install" ];
 
   meta = {
     description = "Kernel module exposing the Minisforum MS-S1 MAX embedded controller as /dev/strixec";
