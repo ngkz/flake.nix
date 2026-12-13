@@ -60,4 +60,4 @@ Record progress to `upgrade-to-<LATEST_STABLE_VERSION>.md` as you go, every step
   2. ...
   ```
 
-3. Make it pass `build-all` and `nix flake check`
+3. Make it pass `build-all` and `nix flake check`. Fix all nix evaluation/deprecation warnings.
