@@ -43,9 +43,10 @@ let
       cffi
       gmpy2
     ])
-    # XXX switch back to ps.angr after the nixpkgs build is fixed: 26.05 misses
-    # setuptools-rust in the build environment, so the PEP 517 backend fails
-    # https://github.com/NixOS/nixpkgs/issues/501379
+    # XXX switch back to ps.angr after the nixpkgs build is fixed: 26.11's
+    # angr 10.0.7 compiles now but crashes at import on pycparser 3.12
+    # ('CLexer' object is not callable), fix not backported to 26.11
+    # https://github.com/NixOS/nixpkgs/issues/596060
     ++ [ angr ] # the flake-local angr suite (pkgs.ngkz.angr)
   );
 

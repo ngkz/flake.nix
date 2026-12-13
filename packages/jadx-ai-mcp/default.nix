@@ -23,7 +23,7 @@ maven.buildMavenPackage rec {
         '<version>LOCAL</version><scope>system</scope><systemPath>${jadx}/lib/jadx-1.5.6-all.jar</systemPath>'
   '';
 
-  mvnHash = "sha256-YFrPtjJ1Dcg1L+mvLmJe6u9M9S3UsYen6N834rzKxvk=";
+  mvnHash = "sha256-fKl6yGp0JpMXqZQ2Qpua3rMf8DRwx0pWTZzsX0fcos0=";
 
   installPhase = ''
     runHook preInstall

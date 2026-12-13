@@ -2,7 +2,7 @@
 # Copied from nixpkgs (pkgs/development/python-modules/qiling) with the
 # `broken = true` flag removed. Upstream marked it broken claiming it "No
 # longer builds using current cmake" (keystone-engine dependency), but the
-# build, import and a runtime shellcode emulation test all pass on 26.05.
+# build, import and a runtime shellcode emulation test all pass on 26.11.
 {
   lib,
   buildPythonPackage,

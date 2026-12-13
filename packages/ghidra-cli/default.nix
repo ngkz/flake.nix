@@ -8,6 +8,7 @@
   openssl,
   pkg-config,
   rustPlatform,
+  zstd,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -28,7 +29,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
-  buildInputs = [ openssl ];
+  # 26.11's cargoSetupHook links zstd-sys against the nixpkgs libzstd.
+  buildInputs = [
+    openssl
+    zstd
+  ];
 
   # Integration tests start Ghidra and require a writable project fixture.
   doCheck = false;

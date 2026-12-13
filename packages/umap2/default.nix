@@ -1,36 +1,28 @@
 # umap2 - USB Host Security Assessment Tool (python2)
 #
-# nixpkgs python2 toolchain is largely unmaintained: its requests/urllib3 deps
-# are broken for py2 and every dep's test phase pulls pytest. Build umap2 in a
-# python2 scope that (a) disables checks and (b) overrides the broken deps with
-# vendored py2-compatible versions from nixos-20.09 (see ./python), copied from
-# ~/misc/nixpkgs.
-{
-  lib,
-  python27,
-}:
-
+# nixpkgs 26.11 removed Python 2 (python27 now throws). Build umap2 against
+# the vendored cpython 2.7.18.12 + py2 dependency scope in ./python: the
+# interpreter expression is copied from nixos-26.05, dependencies are pinned
+# to their last python2-compatible releases (vendored from nixos-20.09, see
+# ./python/*.nix).
+{ pkgs }:
 let
-  python2-vintage = python27.pkgs.overrideScope (
-    final: prev: {
-      buildPythonPackage = args: prev.buildPythonPackage (args // { doCheck = false; });
-      buildPythonApplication = args: prev.buildPythonApplication (args // { doCheck = false; });
-      buildPythonModule = args: prev.buildPythonModule (args // { doCheck = false; });
-      six = final.callPackage ./python/six.nix { };
-      requests = final.callPackage ./python/requests.nix { };
-      urllib3 = final.callPackage ./python/urllib3.nix { };
-      chardet = final.callPackage ./python/chardet.nix { };
-      idna = final.callPackage ./python/idna.nix { };
-      certifi = final.callPackage ./python/certifi.nix { };
-      bitarray = final.callPackage ./python/bitarray.nix { };
-      bitstring = final.callPackage ./python/bitstring.nix { };
-      docopt = final.callPackage ./python/docopt.nix { };
-      pyserial = final.callPackage ./python/pyserial.nix { };
-    }
-  );
+  py2 = import ./python { inherit pkgs; };
 
-  kittyfuzzer = python2-vintage.callPackage ./kittyfuzzer.nix { };
+  kittyfuzzer = pkgs.callPackage ./kittyfuzzer.nix {
+    buildPythonPackage = py2.mkPy2Package;
+    setuptools = py2.setuptools;
+    inherit (py2)
+      bitstring
+      docopt
+      requests
+      six
+      ;
+  };
 in
-python2-vintage.callPackage ./umap2.nix {
+pkgs.callPackage ./umap2.nix {
+  buildPythonApplication = py2.mkPy2Package;
+  setuptools = py2.setuptools;
   inherit kittyfuzzer;
+  inherit (py2) docopt pyserial six;
 }

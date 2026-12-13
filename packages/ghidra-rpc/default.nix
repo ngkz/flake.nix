@@ -39,12 +39,18 @@ buildPythonApplication rec {
   # adds the application and its dependencies only to the parent wrapper's
   # sys.path, so expose both through PYTHONPATH for those child interpreters.
   makeWrapperArgs = [
-    "--set PYTHONPATH ${placeholder "out"}/${python.sitePackages}:${makePythonPath dependencies}"
-    "--set-default GHIDRA_INSTALL_DIR ${ghidra}/lib/ghidra"
+    "--set"
+    "PYTHONPATH"
+    "${placeholder "out"}/${python.sitePackages}:${makePythonPath dependencies}"
+    "--set-default"
+    "GHIDRA_INSTALL_DIR"
+    "${ghidra}/lib/ghidra"
   ]
-  ++ lib.optional (
-    ghidraWithExtensions != null
-  ) "--set-default NIX_GHIDRAHOME ${ghidraWithExtensions}/lib/ghidra/Ghidra";
+  ++ lib.optionals (ghidraWithExtensions != null) [
+    "--set-default"
+    "NIX_GHIDRAHOME"
+    "${ghidraWithExtensions}/lib/ghidra/Ghidra"
+  ];
 
   # Install the upstream Pi skill alongside the CLI package.
   postInstall = ''

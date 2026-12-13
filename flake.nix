@@ -2,8 +2,7 @@
   description = "ngkz public nix flake";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
-    nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     devshell.url = "github:numtide/devshell";
     devshell.inputs.nixpkgs.follows = "nixpkgs";
     flake-utils.url = "github:numtide/flake-utils";
@@ -13,7 +12,6 @@
     inputs@{
       self,
       nixpkgs,
-      nixpkgs-unstable,
       flake-utils,
       ...
     }:
@@ -50,10 +48,6 @@
           angr = import ./packages/angr/check.nix {
             inherit pkgs;
             angr = self.packages.${system}.angr;
-          };
-          klee = import ./packages/klee/check.nix {
-            inherit pkgs;
-            klee = self.packages.${system}.klee;
           };
           dynamorio = import ./packages/dynamorio/check.nix {
             inherit pkgs;

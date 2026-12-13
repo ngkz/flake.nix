@@ -11,7 +11,7 @@ buildPythonPackage rec {
 
   src = fetchPypi {
     inherit pname version;
-    sha256 = "5930595817496dd21bb8dc35dad090f1c2cd0adfaf21204bf6732ca5d8ee34d3";
+    hash = "sha256-WTBZWBdJbdIbuNw12tCQ8cLNCt+vISBL9nMspdjuNNM=";
   };
 
   pythonImportsCheck = [ "certifi" ];

@@ -3,7 +3,7 @@
 # series. 10.x pins the angr suite (archinfo, cle, pyvex) to its own version,
 # builds a Rust native extension (setuptools-rust, with claripy merged in),
 # generates angr/protos/*_pb2.py with grpcio-tools at build time, and needs
-# z3 5.x (see packages/z3-5) plus angr-data, lmdb, msgspec, platformdirs,
+# z3 5.x plus angr-data, lmdb, msgspec, platformdirs,
 # pypcode, pydemumble, cxxheaderparser at runtime. sympy, dpkt, itanium-demangler,
 # nampa, progressbar2, pyformlang, rpyc, unique-log-filter, ailment are gone.
 {
@@ -11,10 +11,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
-  # XXX rust toolchain must be >= 1.96: the native extension's Cargo.lock pins
-  # wasmtime 49 / cranelift 0.136, which refuse to build on older rustc.
-  # Stable nixpkgs ships 1.95, so callers pass the unstable toolchain (see
-  # packages/default.nix).
+  fetchpatch,
   cargo,
   rustPlatform,
   rustc,
@@ -99,21 +96,32 @@ buildPythonPackage rec {
   #                    usage.)
   #  - cachetools>=7,<8 (nixpkgs has 6.2.4; angr only uses LRUCache(maxsize=)
   #                    and its evict= callback, both present since 5.3.)
-  #  - z3-solver==5.3.1.0 (packages/z3-5 provides z3 5.1.0; the pin only uses
-  #                    the 4-segment PyPI version scheme). z3 5 is a hard
+  #  - z3-solver==5.3.1.0 (the pin uses the 4-segment PyPI version scheme;
+  #                    nixpkgs provides z3 5.4.1). z3 5 is a hard
   #                    requirement: angr's vendored Rust solver bridge links
   #                    libz3 directly and bakes the z3 5.x Z3_decl_kind
   #                    numbering, so the suite fails at runtime on z3 4.x.
-  #                    5.1.0 satisfies the 5.x contract: checks.angr solves a
-  #                    crackme through the solver bridge with it.
-  #  - pycparser~=3.11.0 (nixpkgs has 3.00; 3.11 adds C11 parsing features on
-  #                    top of the unchanged 3.x c_parser/c_ast API angr uses).
+  #                    5.4.1 satisfies the 5.x contract (same pairing as
+  #                    nixpkgs' own angr); checks.angr solves a crackme
+  #                    through the solver bridge.
+  #  - pycparser>=3.11 (3.11 adds C11 parsing features on top of the 3.x
+  #                    c_parser/c_ast API angr uses; nixpkgs has 3.12).
   pythonRelaxDeps = [
     "cachetools"
     "capstone"
     "lmdb"
-    "pycparser"
     "z3-solver"
+  ];
+
+  patches = [
+    # angr 10.0.8's sim_type pycparser monkeypatch breaks on pycparser 3.12
+    # ("'CLexer' object is not callable", crashes at import). Upstream fix,
+    # same patch nixpkgs applies (NixOS/nixpkgs#596060).
+    (fetchpatch {
+      name = "pycparser-3.12-compat.patch";
+      url = "https://github.com/angr/angr/commit/9411b1b87d077d6ab954b0f7e433dc8f466a4857.patch";
+      hash = "sha256-6rzyAs4hlSNY8pSb2Sv9OJbXozxF1+W82cFH1Lr7CLQ=";
+    })
   ];
 
   # build-system.requires pins z3-solver to an exact 4-segment PyPI version

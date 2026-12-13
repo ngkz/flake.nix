@@ -13,7 +13,9 @@ rec {
       { };
   pi-coding-agent = pkgs.callPackage ./pi-coding-agent { };
   caringcaribou = pkgs.python3Packages.callPackage ./caringcaribou { };
-  qiling = pkgs.python3Packages.callPackage ./qiling { };
+  qiling = pkgs.python3Packages.callPackage ./qiling {
+    python-fx = pkgs.callPackage ./qiling/python-fx.nix { };
+  };
   saleae = pkgs.python3Packages.callPackage ./saleae { };
   saleae-cli = pkgs.python3Packages.callPackage ./saleae-cli {
     inherit saleae;
@@ -26,7 +28,20 @@ rec {
   fzf-tab-completion = pkgs.callPackage ./fzf-tab-completion { };
   overlayfs-tools = pkgs.callPackage ./overlayfs-tools { };
   jadx-ai-mcp = pkgs.callPackage ./jadx-ai-mcp { };
-  jadx-mcp-server = pkgs.python3Packages.callPackage ./jadx-mcp-server { };
+  # nixpkgs 26.11 mcp 2.x renamed McpError → MCPError; fastmcp 3.4.7 is
+  # marked broken against it, so pin mcp 1.26.0 (nixos-26.05 recipe)
+  mcp-1 = (pkgs.python3Packages.callPackage ./mcp-1 { }).overridePythonAttrs (
+    final: prev: {
+      # test failures from pydantic 2.13 / pytest 9 drift, imports are fine
+      doCheck = false;
+      dontUsePytestCheck = 1;
+    }
+  );
+  jadx-mcp-server = pkgs.python3Packages.callPackage ./jadx-mcp-server {
+    fastmcp = pkgs.python3Packages.fastmcp.override {
+      fastmcp-slim = pkgs.python3Packages.fastmcp-slim.override { mcp = mcp-1; };
+    };
+  };
   r8152 = pkgs.callPackage ./r8152 { };
   ryzen-smu = pkgs.callPackage ./ryzen-smu {
     kernel = pkgs.linuxPackages.kernel;
@@ -40,20 +55,11 @@ rec {
   ptrlib = pkgs.python3Packages.callPackage ./ptrlib { };
   qbdi = pkgs.callPackage ./qbdi { };
   pyqbdi = pkgs.python3Packages.callPackage ./pyqbdi { };
-  pydemumble = pkgs.python3Packages.callPackage ./pydemumble { };
   gef-bata = pkgs.callPackage ./gef-bata {
     inherit angr binutils-all ceccomp;
   };
   legacycrypt = pkgs.python3Packages.callPackage ./legacycrypt { };
-  llama-cpp = (pkgs.unstable.callPackage ./llama-cpp { }).override {
-    vulkanSupport = true;
-    rocmSupport = true;
-  };
   crosvm = pkgs.callPackage ./crosvm { };
-  xdis = pkgs.python3Packages.callPackage ./xdis { };
-  uncompyle6 = pkgs.python3Packages.callPackage ./uncompyle6 {
-    xdis = xdis;
-  };
   de4dot-kant2002 = pkgs.callPackage ./de4dot-kant2002 { };
   pin = pkgs.callPackage ./pin { };
   binutils-all = pkgs.callPackage ./binutils-all { };
@@ -70,14 +76,11 @@ rec {
   };
   oscanner = pkgs.callPackage ./oscanner { };
   tnscmd10g = pkgs.callPackage ./tnscmd10g { };
-  klee = pkgs.callPackage ./klee { };
   angr-data = pkgs.python3Packages.callPackage ./angr-data { };
-  pypcode = pkgs.python3Packages.callPackage ./pypcode { };
   archinfo = pkgs.python3Packages.callPackage ./archinfo { };
   pyvex = pkgs.python3Packages.callPackage ./pyvex { };
   uefi-firmware = pkgs.python3Packages.callPackage ./uefi-firmware { };
   adwaita-colors-icon-theme = pkgs.callPackage ./adwaita-colors-icon-theme { };
-  battery-usage-wattmeter = pkgs.callPackage ./battery-usage-wattmeter { };
   umap2 = pkgs.callPackage ./umap2 { };
   pyxdia = pkgs.python3Packages.callPackage ./pyxdia { };
   cle = pkgs.python3Packages.callPackage ./cle {
@@ -89,28 +92,14 @@ rec {
       ;
   };
   cxxheaderparser = pkgs.python3Packages.callPackage ./cxxheaderparser { };
-  # XXX angr's Rust solver bridge needs z3 5.x, nixpkgs stable only has 4.16 (see
-  # packages/z3-5). toPythonModule exposes z3's python output to python3.withPackages.
-  z3-5 = pkgs.callPackage ./z3-5 {
-    z3-unstable = inputs.nixpkgs-unstable;
-  };
-  z3-solver-5 = (pkgs.python3Packages.toPythonModule z3-5).python;
   angr = pkgs.python3Packages.callPackage ./angr {
     inherit
       angr-data
-      pypcode
-      pydemumble
       archinfo
       cle
       pyvex
       cxxheaderparser
       ;
-    z3-solver = z3-solver-5;
-    # XXX angr's native extension needs rustc >= 1.96 (wasmtime 49 / cranelift
-    # 0.136), stable nixpkgs ships 1.95.
-    cargo = pkgs.unstable.cargo;
-    rustc = pkgs.unstable.rustc;
-    rustPlatform = pkgs.unstable.rustPlatform;
   };
   minipro-rs-cli = pkgs.callPackage ./minipro-rs/cli.nix { };
   minipro-rs-udev-rules = pkgs.callPackage ./minipro-rs/udev.nix { };

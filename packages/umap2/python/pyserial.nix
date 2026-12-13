@@ -11,7 +11,7 @@ buildPythonPackage rec {
 
   src = fetchPypi {
     inherit pname version;
-    sha256 = "09y68bczw324a4jb9a1cfwrbjhq179vnfkkkrybbksp0vqgl0bbf";
+    hash = "sha256-bi1AH97g6rmWz3NOZ3c6AUO5MncsqLQkUUQM/tlCxic=";
   };
 
   meta = {

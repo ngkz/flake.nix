@@ -12,7 +12,7 @@ buildPythonPackage rec {
 
   src = fetchPypi {
     inherit pname version;
-    sha256 = "1algq30j6rz12b1902bpw7iijx5lhrfqhl80d4ac6xzkrrpshqy1";
+    hash = "sha256-wWOob87zd8MUaQBRiF2GtHQZ4+F3CZDCEuFnI8HAj6o=";
     extension = "zip";
   };
 

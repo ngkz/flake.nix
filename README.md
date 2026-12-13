@@ -35,7 +35,7 @@ NixOS:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     ngkz.url = "github:ngkz/flake.nix";
   };
 
@@ -94,7 +94,7 @@ Standalone nix + Home Manager:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -199,8 +199,6 @@ trusted-public-keys = ngkz-flake-nix.cachix.org-1:6KXIzTL49r2n+vU9+KLxGlFyOUe80i
 | binutils-all       | Binutils with all targets support, plus gas for every supported target                   |
 | avr-ghidra-helpers | ATmega328 extension for Ghidra                                                           |
 | de4dot-kant2002    | Open source .NET deobfuscator and unpacker (kant2002 fork)                               |
-| uncompyle6         | Cross Python bytecode decompiler (fixed for Python 3.13)                                 |
-| xdis               | Python cross-version byte-code disassembler and marshal routines                         |
 | ghidra-rpc         | CLI-driven daemon exposing Ghidra reverse engineering capabilities over a Unix socket    |
 | ghidra-cli         | Ghidra headless analysis and decompilation CLI                                           |
 
@@ -214,12 +212,8 @@ trusted-public-keys = ngkz-flake-nix.cachix.org-1:6KXIzTL49r2n+vU9+KLxGlFyOUe80i
 | cle           | CLE Loads Everything — binary loader for angr (angr dependency)               |
 | pyvex         | Python interface to libVEX and VEX IR (angr dependency)                       |
 | pyxdia        | Extract program information from PDB files (angr dependency)                  |
-| pydemumble    | Python wrapper for C++/Rust/Swift symbol demangler (angr dependency)          |
 | cxxheaderparser | Modern C++ header parser (angr dependency, 2.0+)                              |
-| pypcode       | Decompiler intermediate representation library (angr dependency)              |
 | uefi-firmware | Various data structures and parsing tools for UEFI firmware (angr dependency) |
-| z3-5          | z3 5.1 SMT solver built from the nixpkgs-unstable (angr dependency)           |
-| klee          | KLEE symbolic execution engine                                                |
 
 ### Dynamic analysis
 #### Debugger
@@ -282,11 +276,11 @@ trusted-public-keys = ngkz-flake-nix.cachix.org-1:6KXIzTL49r2n+vU9+KLxGlFyOUe80i
 
 | Package            | Description                                                                           |
 |--------------------|---------------------------------------------------------------------------------------|
-| llama-cpp          | Latest stable release of llama.cpp, ROCm + Vulkan build                               |
 | pi-coding-agent    | Latest release of Pi coding agent                                                     |
 | pi-openrouter-plus | Pi extension for OpenRouter that loads the latest models from OpenRouter in real time |
 | jadx-ai-mcp        | JADX MCP, JADX extension part, quality is meh                                         |
 | jadx-mcp-server    | JADX MCP, MCP server part, quality is meh                                             |
+| mcp-1              | MCP Python SDK 1.26.x, pinned for fastmcp 3.x (nixpkgs mcp 2.x is incompatible)       |
 
 ### Virtualization
 
@@ -323,7 +317,6 @@ trusted-public-keys = ngkz-flake-nix.cachix.org-1:6KXIzTL49r2n+vU9+KLxGlFyOUe80i
 | kvantum-libadwaita                        | Qt Libadwaita theme                            |
 | skk-dicts-jawiki                          | SKK Wikipedia dictionary                       |
 | thunderbird-extension-minimize-on-startup | Thunderbird extension to minimize on startup   |
-| battery-usage-wattmeter                   | Latest battery usage wattmeter GNOME extension |
 
 ### Drivers
 

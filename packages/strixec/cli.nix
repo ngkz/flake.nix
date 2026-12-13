@@ -21,12 +21,13 @@ python3Packages.buildPythonApplication rec {
   # strixec-findfan shells out to bash to load the CPUs and to sensors to read
   # Tctl next to the EC temperature register.
   makeWrapperArgs = [
-    "--prefix PATH : ${
-      lib.makeBinPath [
-        bash
-        lm_sensors
-      ]
-    }"
+    "--prefix"
+    "PATH"
+    ":"
+    "${lib.makeBinPath [
+      bash
+      lm_sensors
+    ]}"
   ];
 
   installPhase = ''

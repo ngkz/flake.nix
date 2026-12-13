@@ -7,7 +7,6 @@
 {
   overlays = with self.overlays; [
     devshell.overlays.default
-    unstable
     packages
   ];
   config.allowUnfree = true;

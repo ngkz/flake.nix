@@ -3,7 +3,9 @@
   lib,
   bpf-linker,
   fetchFromGitHub,
+  pkg-config,
   rustPlatform,
+  zstd,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "edbgserver";
@@ -18,7 +20,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-zlfN6kgJcxo7Js4Geo1DIWCm6izIuFr95+Cib/FWr24=";
 
-  nativeBuildInputs = [ bpf-linker ];
+  nativeBuildInputs = [
+    bpf-linker
+    pkg-config
+  ];
+
+  # 26.11's cargoSetupHook links zstd-sys against the nixpkgs libzstd.
+  buildInputs = [ zstd ];
 
   cargoBuildFlags = [
     "--package"

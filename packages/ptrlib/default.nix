@@ -1,6 +1,5 @@
 {
   lib,
-  pythonOlder,
   buildPythonPackage,
   pycryptodome,
   fetchFromGitHub,
@@ -19,7 +18,6 @@ buildPythonPackage {
 
   propagatedBuildInputs = [ pycryptodome ];
   pythonImportsCheck = [ "ptrlib" ];
-  disabled = pythonOlder "3.10";
   pyproject = true;
   build-system = [ setuptools ];
 
