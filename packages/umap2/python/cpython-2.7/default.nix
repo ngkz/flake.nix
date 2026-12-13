@@ -200,18 +200,18 @@ let
   preConfigure = ''
     # Purity.
     for i in /usr /sw /opt /pkg; do
-      substituteInPlace ./setup.py --replace $i /no-such-path
+      substituteInPlace ./setup.py --replace-quiet $i /no-such-path
     done
   ''
   + lib.optionalString (stdenv ? cc && stdenv.cc.libc != null) ''
     for i in Lib/plat-*/regen; do
-      substituteInPlace $i --replace /usr/include/ ${stdenv.cc.libc}/include/
+      substituteInPlace $i --replace-quiet /usr/include/ ${stdenv.cc.libc}/include/
     done
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-    substituteInPlace configure --replace '`/usr/bin/arch`' '"i386"'
+    substituteInPlace configure --replace-quiet '`/usr/bin/arch`' '"i386"'
     substituteInPlace Lib/multiprocessing/__init__.py \
-      --replace 'os.popen(comm)' 'os.popen("${coreutils}/bin/nproc")'
+      --replace-quiet 'os.popen(comm)' 'os.popen("${coreutils}/bin/nproc")'
   '';
 
   configureFlags =
@@ -331,7 +331,7 @@ stdenv.mkDerivation (
     setupHook = python-setup-hook sitePackages;
 
     postPatch = lib.optionalString (x11Support && ((tclPackages.tix or null) != null)) ''
-      substituteInPlace "Lib/lib-tk/Tix.py" --replace "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tclPackages.tix}/lib'"
+      substituteInPlace "Lib/lib-tk/Tix.py" --replace-quiet "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tclPackages.tix}/lib'"
     '';
 
     postInstall = ''

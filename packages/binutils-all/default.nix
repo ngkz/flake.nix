@@ -212,7 +212,8 @@ in
   # format detection (and thus gas builds) works everywhere.
   postPatch = (old.postPatch or "") + ''
     for f in $(find . -type f -name configure); do
-      substituteInPlace "$f" --replace '/usr/bin/file' '${file}/bin/file'
+      # Only some configure scripts reference /usr/bin/file.
+      substituteInPlace "$f" --replace-quiet '/usr/bin/file' '${file}/bin/file'
     done
   '';
 

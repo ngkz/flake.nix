@@ -46,13 +46,13 @@ stdenv.mkDerivation {
     # partially matched by '#!/usr/bin/python'.
     for f in $(find $out/opt/pin -name '*.py'); do
       substituteInPlace "$f" \
-        --replace '#!/usr/bin/python3' '#!${python3}/bin/python3' \
-        --replace '#!/usr/bin/python' '#!${python3}/bin/python' \
-        --replace '#! /usr/bin/env python3' '#!${python3}/bin/python3' \
-        --replace '#!/usr/bin/env python3' '#!${python3}/bin/python3' \
-        --replace '#! /usr/bin/env python' '#!${python3}/bin/python' \
-        --replace '#!/usr/bin/env python' '#!${python3}/bin/python' \
-        --replace '#!/usr/intel/bin/python' '#!${python3}/bin/python'
+        --replace-quiet '#!/usr/bin/python3' '#!${python3}/bin/python3' \
+        --replace-quiet '#!/usr/bin/python' '#!${python3}/bin/python' \
+        --replace-quiet '#! /usr/bin/env python3' '#!${python3}/bin/python3' \
+        --replace-quiet '#!/usr/bin/env python3' '#!${python3}/bin/python3' \
+        --replace-quiet '#! /usr/bin/env python' '#!${python3}/bin/python' \
+        --replace-quiet '#!/usr/bin/env python' '#!${python3}/bin/python' \
+        --replace-quiet '#!/usr/intel/bin/python' '#!${python3}/bin/python'
     done
   '';
 
