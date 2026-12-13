@@ -1,6 +1,6 @@
 # flake-nix
 
-[![NixOS 26.11](https://img.shields.io/badge/NixOS-v26.11-blue.svg?style=flat-square&logo=NixOS&logoColor=white)](https://nixos.org)
+[![Nixpkgs 26.11](https://img.shields.io/badge/Nixpkgs-v26.11-blue.svg?style=flat-square&logo=NixOS&logoColor=white)](https://nixos.org)
 
 My custom Nix packages/NixOS modules/Home-Manager modules
 
