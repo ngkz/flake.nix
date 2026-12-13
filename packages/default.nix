@@ -8,6 +8,10 @@ rec {
   skk-dicts-jawiki = pkgs.callPackage ./skk-dicts-jawiki { };
   fcitx5-themes-candlelight = pkgs.callPackage ./fcitx5-themes-candlelight { };
   gnome-ssh-askpass4 = pkgs.callPackage ./gnome-ssh-askpass4.nix { };
+  # Vendored GNOME Shell extensions: nixpkgs versions do not declare GNOME 51
+  paperwm = pkgs.callPackage ./paperwm { };
+  notification-counter = pkgs.callPackage ./notification-counter { };
+  tophat = pkgs.callPackage ./tophat { };
   thunderbird-extension-minimize-on-startup =
     pkgs.callPackage ./thunderbird-extension-minimize-on-startup
       { };

@@ -1,0 +1,46 @@
+Focus a window that a winprop moves to the scratch layer.
+
+PaperWM only honours the winprop `focus` key when the rule also sets
+`spaceIndex`: the flag is stored as metaWindow.focusOnOpen and read in the
+overwriteSpace branch of insertWindow(). For `scratch_layer` rules the flag is
+set and then dropped, and the activation that does happen uses the WindowActor
+`show` one-shot, which has already fired by the time insertWindow() runs from
+first-frame. The result is a popup such as the KeePassXC browser access request
+that appears above everything but never takes the keyboard.
+
+With `focus:true` on a scratch_layer rule, activate the window on the current
+event time: before the next redraw for a window that is already shown, and once
+more on `show` for a late map.
+
+--- a/tiling.js
++++ b/tiling.js
+@@ -4067,7 +4067,29 @@
+         if (addToScratch) {
+             connectSizeChanged();
+             Scratch.makeScratch(metaWindow);
+-            activateWindowAfterRendered(actor, metaWindow);
++            if (winprop.focus) {
++                /*
++                  insertWindow() runs from WindowActor::first-frame, that is after the
++                  actor emitted `show`, so the one-shot of
++                  activateWindowAfterRendered() never fires for a window that a winprop
++                  moved to the scratch layer: the popup appears and the previously
++                  focused window (the browser) keeps the keyboard. E.g. the KeePassXC
++                  browser access prompt.
++
++                  Activate with the current event time instead. The window maps without
++                  user interaction, so a stale timestamp demotes the activation to a
++                  demand-attention hint. Before the next redraw handles the window that
++                  is already shown; the `show` hook handles a late map.
++                */
++                const activateScratch = () => {
++                    metaWindow.activate(global.get_current_time());
++                };
++                Utils.later_add(Meta.LaterType.BEFORE_REDRAW, activateScratch);
++                callbackOnActorShow(actor, activateScratch);
++            }
++            else {
++                activateWindowAfterRendered(actor, metaWindow);
++            }
+             return;
+         }

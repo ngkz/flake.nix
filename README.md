@@ -318,6 +318,14 @@ trusted-public-keys = ngkz-flake-nix.cachix.org-1:6KXIzTL49r2n+vU9+KLxGlFyOUe80i
 | skk-dicts-jawiki                          | SKK Wikipedia dictionary                       |
 | thunderbird-extension-minimize-on-startup | Thunderbird extension to minimize on startup   |
 
+### GNOME Shell extensions
+
+| Package                | Description                                                                               |
+|------------------------|-------------------------------------------------------------------------------------------|
+| paperwm                | Tiling window manager with a twist; nixpkgs has v148 (no GNOME 51), carries local patches |
+| notification-counter   | Show the number of notifications in the top bar; nixpkgs has v13 (no GNOME 51)            |
+| tophat                 | CPU, memory, disk and network activity in the top bar; v24 release predates GNOME 51      |
+
 ### Drivers
 
 | Package            | Description                                                                |
