@@ -20,14 +20,14 @@
 
 buildPythonPackage rec {
   pname = "cle";
-  version = "10.0.8";
+  version = "10.0.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "cle";
     tag = "v${version}";
-    hash = "sha256-hVBaTS2IeHJRv8f14i2jWCFCG+7x218gbOXiZZ4aQdA=";
+    hash = "sha256-SN3ivv/NbLziz/cb6bSccAcHiIpJUqKbjKwKWX71RXU=";
   };
 
   # upstream pins arpy==1.1.1; nixpkgs ships a newer 2.x which works

@@ -11,10 +11,13 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
-  fetchpatch,
   cargo,
   rustPlatform,
   rustc,
+  cmake,
+  ninja,
+  nanobind,
+  scikit-build-core,
   setuptools,
   setuptools-rust,
   grpcio-tools,
@@ -69,19 +72,19 @@ buildPythonPackage rec {
     '';
   });
   pname = "angr";
-  version = "10.0.8";
+  version = "10.0.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "angr";
     tag = "v${version}";
-    hash = "sha256-xVMxP5wk5niw0z7Z9XV2nMPrq6E1Fqhvdb2veIbcmrQ=";
+    hash = "sha256-lrNWi6cAAcNJU3bITTEUqdI3l9RGBQ3eX6dve4UsH3s=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit src;
-    hash = "sha256-99/lRa5ej/p7QGJZNnsAGYb7E9xlCnjjSN6Cfe9BlL0=";
+    hash = "sha256-d7pYh9fQzvL2VB3OrcYXjjTETq66iQzzuHe+8CNq84w=";
   };
 
   # Relax pinned versions nixpkgs doesn't carry at the exact pin:
@@ -113,17 +116,6 @@ buildPythonPackage rec {
     "z3-solver"
   ];
 
-  patches = [
-    # angr 10.0.8's sim_type pycparser monkeypatch breaks on pycparser 3.12
-    # ("'CLexer' object is not callable", crashes at import). Upstream fix,
-    # same patch nixpkgs applies (NixOS/nixpkgs#596060).
-    (fetchpatch {
-      name = "pycparser-3.12-compat.patch";
-      url = "https://github.com/angr/angr/commit/9411b1b87d077d6ab954b0f7e433dc8f466a4857.patch";
-      hash = "sha256-6rzyAs4hlSNY8pSb2Sv9OJbXozxF1+W82cFH1Lr7CLQ=";
-    })
-  ];
-
   # build-system.requires pins z3-solver to an exact 4-segment PyPI version
   # ("5.3.1.0" = z3 5.3.1), which the relax hook does not touch: it only edits
   # project.dependencies. Strip the pin by pattern, so a version bump that raises
@@ -131,23 +123,42 @@ buildPythonPackage rec {
   # metadata, so z3-solver-meta adds a minimal .dist-info to make it resolvable
   # by importlib.metadata (used by both the pypa/build --no-isolation check and
   # the runtime deps check).
+  #
+  # angr 10.0.9 builds native/unicornlib with nanobind through scikit-build-core,
+  # so build-system.requires also pins:
+  #  - scikit-build-core[setuptools]>=1.1 (nixpkgs has 0.11.6, which has the
+  #    setuptools backend angr uses)
+  #  - nanobind>=3.1.0 (nixpkgs has 2.13.x, whose API covers unicornlib)
+  # XXX drop these two pins once nixpkgs ships scikit-build-core >= 1.1 and
+  #     nanobind >= 3.1
   postPatch = ''
     sed -i -E 's/"z3-solver==[0-9.]+"/"z3-solver"/g' pyproject.toml
+    substituteInPlace pyproject.toml \
+      --replace-fail 'scikit-build-core[setuptools]>=1.1' 'scikit-build-core' \
+      --replace-fail 'nanobind>=3.1.0' 'nanobind'
   '';
 
   build-system = [
     setuptools
     setuptools-rust
     grpcio-tools
+    nanobind
     protobuf
     pyvex
+    scikit-build-core
   ];
 
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
     rustc
     cargo
+    # native/unicornlib (nanobind extension, pyvex headers from the build env)
+    cmake
+    ninja
   ];
+
+  # scikit-build-core drives the native/unicornlib cmake build itself
+  dontUseCmakeConfigure = true;
 
   dependencies = [
     angr-data

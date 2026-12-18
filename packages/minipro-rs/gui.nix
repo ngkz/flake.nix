@@ -31,7 +31,7 @@ let
 
     sourceRoot = "${src.name}/gui";
     npmBuildScript = "build";
-    npmDepsHash = "sha256-uxvBNWoRmI762BrqT7B/aXm0HtCpbRH/VK0Nnc5387Q=";
+    npmDepsHash = "sha256-cZCwCzCfF1hYQNI6fQ+dXT/v1/7CJOs9owyfSnRHgLw=";
 
     installPhase = ''
       runHook preInstall
@@ -53,7 +53,7 @@ rustPlatform.buildRustPackage {
   cargoRoot = rustSubdir;
   buildAndTestSubdir = rustSubdir;
   doCheck = false; # src-tauri has no tests
-  cargoHash = "sha256-lNvdivWKfqeTNHCh7U5Y1fVMJIsbffZla1NRG9lwVyA=";
+  cargoHash = "sha256-S0d9lMELy6PmPYoVghxxMAPntBZ/xLh/QByrLcA3S8w=";
 
   nativeBuildInputs = [
     cargo-tauri.hook

@@ -10,6 +10,8 @@
   fetchFromGitHub,
   cmake,
   ninja,
+  nanobind,
+  python,
   scikit-build-core,
   bitstring,
   cffi,
@@ -17,7 +19,7 @@
 
 buildPythonPackage rec {
   pname = "pyvex";
-  version = "10.0.8";
+  version = "10.0.9";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -25,10 +27,13 @@ buildPythonPackage rec {
     repo = "pyvex";
     tag = "v${version}";
     fetchSubmodules = true;
-    hash = "sha256-Ths+osivSyEYjd0oO364Rw8aLhTJjLJ9TPWuavUnE90=";
+    hash = "sha256-P7dkitIm0G0pRWZRkFLeHQQ9olXyfW9pZ6+VPt2myrs=";
   };
 
-  build-system = [ scikit-build-core ];
+  build-system = [
+    nanobind
+    scikit-build-core
+  ];
 
   # nixpkgs ships scikit-build-core 0.11.x; upstream pins ~=1.0.2 but 0.11
   # builds pyvex fine. Relax the pin so the no-isolation build env is happy.
@@ -36,9 +41,13 @@ buildPythonPackage rec {
   # only scikit-build-core >= 1.2 reads: 0.11 leaves the wheel version at 0.0.0,
   # so keep the 0.11-era [tool.scikit-build.metadata.version] table.
   # XXX drop this patch when nixpkgs ships scikit-build-core >= 1.2
+  # Upstream switched the C bindings to nanobind (10.0.9) and wants >= 3.0;
+  # nixpkgs ships 2.13.x, whose API covers everything pyvex uses.
+  # XXX switch to the nanobind 3.x pin once nixpkgs ships it
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail 'scikit-build-core ~= 1.0.2' 'scikit-build-core' \
+      --replace-fail 'nanobind >= 3.0' 'nanobind' \
       --replace-fail '[[tool.dynamic-metadata]]' '[tool.scikit-build.metadata.version]' \
       --replace-fail 'field = "version"' ""
   '';
@@ -57,6 +66,12 @@ buildPythonPackage rec {
 
   # scikit-build-core drives cmake itself
   dontUseCmakeConfigure = true;
+
+  # nanobind (a build-system dep) keeps its cmake config in site-packages, off
+  # cmake's default search path.
+  preConfigure = ''
+    export nanobind_DIR="${nanobind}/${python.sitePackages}/nanobind/cmake"
+  '';
 
   doCheck = false;
 
