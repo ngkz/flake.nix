@@ -333,6 +333,7 @@ trusted-public-keys = ngkz-flake-nix.cachix.org-1:6KXIzTL49r2n+vU9+KLxGlFyOUe80i
 | Package            | Description                                                                |
 |--------------------|----------------------------------------------------------------------------|
 | r8152              | Realtek RTL8152/RTL8153 USB Ethernet kernel module                         |
+| libfprint          | libfprint with the 2c0a:5816 Realtek MoC fingerprint reader support added  |
 | px4_drv            | Unofficial Linux/Windows driver for PLEX PX4/PX5/PX-MLT ISDB-T/S receivers |
 | it930x-firmware    | Firmware for PLEX PX4/PX5/PX-MLT series ISDB-T/S receivers                 |
 | px4_drv-udev-rules | Udev rules for PLEX PX4/PX5/PX-MLT series ISDB-T/S receivers               |

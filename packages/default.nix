@@ -114,4 +114,7 @@ rec {
   it930x-firmware = pkgs.callPackage ./px4_drv/firmware.nix { };
   px4_drv-udev-rules = pkgs.callPackage ./px4_drv/udev.nix { };
   px4_drv = pkgs.callPackage ./px4_drv/module.nix { };
+  # libfprint with the 2c0a:5816 Realtek MoC fingerprint reader added to the
+  # realtek driver, on top of upstream MR 703
+  libfprint = pkgs.callPackage ./libfprint { };
 }
