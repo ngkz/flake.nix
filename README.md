@@ -286,9 +286,11 @@ trusted-public-keys = ngkz-flake-nix.cachix.org-1:6KXIzTL49r2n+vU9+KLxGlFyOUe80i
 
 ### Virtualization
 
-| Package | Description                                           |
-|---------|-------------------------------------------------------|
-| crosvm  | Secure virtual machine monitor for KVM, latest commit |
+| Package                | Description                                                         |
+|------------------------|---------------------------------------------------------------------|
+| crosvm                 | Secure virtual machine monitor for KVM, latest commit               |
+| microsandbox           | Local-first microVM runtime for untrusted workloads (libkrun-based)  |
+| microsandbox-libkrunfw | Guest kernel bundle that microsandbox microVMs boot                 |
 
 ### Vim
 

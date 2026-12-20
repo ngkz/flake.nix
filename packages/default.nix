@@ -48,6 +48,10 @@ rec {
   };
   r8152 = pkgs.callPackage ./r8152 { };
   ghidra-cli = pkgs.callPackage ./ghidra-cli { };
+  microsandbox-libkrunfw = pkgs.callPackage ./microsandbox/libkrunfw.nix { };
+  microsandbox = pkgs.callPackage ./microsandbox {
+    libkrunfw = microsandbox-libkrunfw;
+  };
   ghidra-decomp2dbg = pkgs.callPackage ./ghidra-decomp2dbg { };
   ghidra-rpc = pkgs.python3Packages.callPackage ./ghidra-rpc {
     ghidra = pkgs.ghidra;
