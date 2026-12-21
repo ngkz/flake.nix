@@ -52,6 +52,15 @@ rec {
   microsandbox = pkgs.callPackage ./microsandbox {
     libkrunfw = microsandbox-libkrunfw;
   };
+  # The `microsandbox` Python module, an extension over the same runtime the CLI ships
+  microsandbox-python = pkgs.python3Packages.callPackage ./microsandbox/python.nix {
+    microsandbox = microsandbox;
+    libkrunfw = microsandbox-libkrunfw;
+    # python3Packages.zstd is the pyzstd binding, not the C library
+    zstd = pkgs.zstd;
+    # not in the python package set
+    cacert = pkgs.cacert;
+  };
   ghidra-decomp2dbg = pkgs.callPackage ./ghidra-decomp2dbg { };
   ghidra-rpc = pkgs.python3Packages.callPackage ./ghidra-rpc {
     ghidra = pkgs.ghidra;

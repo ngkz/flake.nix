@@ -73,16 +73,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   # Only `msb` next to it: the CLI resolves its runtime "beside itself" and can
-  # self-update, so extra binaries in bin/ would be picked up.
+  # self-update, so extra binaries in bin/ would be picked up. The unwrapped CLI
+  # goes to libexec/ for consumers that embed it (the Python SDK's runtime bundle).
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 target/ci/msb $out/bin/msb
+    install -Dm755 target/ci/msb $out/libexec/msb
 
     # The pair is strict: the firmware is only accepted together with MSB_PATH
     # (see sdk/rust/lib/config/mod.rs)
-    wrapProgram $out/bin/msb \
-      --set-default MSB_PATH $out/bin/.msb-wrapped \
+    makeWrapper $out/libexec/msb $out/bin/msb \
+      --set-default MSB_PATH $out/libexec/msb \
       --set-default MSB_LIBKRUNFW_PATH ${libkrunfw}/lib/libkrunfw.so.${versions.libkrunfw.version}
 
     runHook postInstall
