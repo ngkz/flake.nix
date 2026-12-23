@@ -5,11 +5,11 @@
 }:
 stdenvNoCC.mkDerivation rec {
   pname = "skk-dicts-jawiki";
-  version = "2026.12.02.120711";
+  version = "2026.12.21.215743";
 
   src = fetchurl {
     url = "https://github.com/tokuhirom/jawiki-kana-kanji-dict/releases/download/v${version}/SKK-JISYO.jawiki";
-    hash = "sha256-uzWBn1QzsFPS4q6yI0knoczBHVW1kqCF+l5PWBxT1E4=";
+    hash = "sha256-8cfHdnSNl/3HCgL2Q/N89RHJuHl/sfWinoYScmcnFGw=";
   };
 
   dontUnpack = true;
