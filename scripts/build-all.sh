@@ -19,7 +19,10 @@ echo ""
 
 failed=0
 for pkg in $packages; do
-    if nix build --quiet --no-link --option warn-dirty false ".#$pkg"; then
+    # --quiet doesn't suppress builder logs since Lix 2.95: the default
+    # log-format (auto) is a "-with-logs" variant, which prints logs
+    # regardless of verbosity
+    if nix build --quiet --log-format raw --no-link --option warn-dirty false ".#$pkg"; then
         echo -e "✓ $pkg OK"
     else
         echo -e "✗ $pkg FAILED"
