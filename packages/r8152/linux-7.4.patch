@@ -1,0 +1,16 @@
+Fix compilation with Linux 7.4: usb_register_device_driver() lost its owner argument.
+https://github.com/wget/realtek-r8152-linux/issues/66
+
+--- a/r8152.c
++++ b/r8152.c
+@@ -34889,7 +34889,11 @@ static int __init rtl8152_driver_init(void)
+ {
+ 	int ret;
+ 
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
++	ret = usb_register_device_driver(&rtl8152_cfgselector_driver);
++#else
+ 	ret = usb_register_device_driver(&rtl8152_cfgselector_driver, THIS_MODULE);
++#endif
+ 	if (ret)
+ 		return ret;

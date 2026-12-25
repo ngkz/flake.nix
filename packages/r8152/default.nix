@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
     hash = "sha256-kj3scuUWUFpVZ5ldiLCRwFxsaEt9NM4SfAYb0u8JTEs=";
   };
 
+  patches = [
+    # Upstream fix for kernel 7.4 (usb_register_device_driver signature change)
+    # https://github.com/wget/realtek-r8152-linux/issues/66
+    ./linux-7.4.patch
+  ];
+
   hardeningDisable = [ "pic" ];
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
