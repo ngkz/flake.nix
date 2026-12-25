@@ -53,7 +53,7 @@ rustPlatform.buildRustPackage {
   cargoRoot = rustSubdir;
   buildAndTestSubdir = rustSubdir;
   doCheck = false; # src-tauri has no tests
-  cargoHash = "sha256-S0d9lMELy6PmPYoVghxxMAPntBZ/xLh/QByrLcA3S8w=";
+  cargoHash = "sha256-bBj0W1MXCIrnBDq8QbRASK2omyXMACGGHWbdFgCuUBg=";
 
   nativeBuildInputs = [
     cargo-tauri.hook
