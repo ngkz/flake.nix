@@ -22,7 +22,7 @@ if [[ "$current" == "$latest" ]]; then
 fi
 
 new_hash=$(nix-prefetch-url "http://http.kali.org/pool/main/o/$pname/${pname}_${latest}.orig.tar.gz" --type sha256 |
-    xargs -I{} nix hash to-sri --type sha256 "{}")
+    xargs -I{} nix hash convert --hash-algo sha256 --to sri "{}")
 
 sed -i "s/^  version = \"[^\"]*\";$/  version = \"$latest\";/" default.nix
 sed -i "s|^    hash = \"[^\"]*\";|    hash = \"$new_hash\";|" default.nix

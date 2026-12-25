@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/scripts/lib/nix-hash.sh"
+
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 owner=zinja-coder
@@ -30,7 +32,7 @@ sed -i "s@\(hash\) = \".*\"@hash = \"$newhash\"@" default.nix
 
 # Update mvnHash
 sed -i 's/mvnHash = ".*"/mvnHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="/' default.nix
-newmvnhash=$(nix build --no-link "../..#$pname" 2>&1 | sed -n "s/.*got:\s*\(.*\)/\1/p" || true)
+newmvnhash=$(build_fixed_output_hash "$pname" "../..#$pname")
 sed -i "s@mvnHash = \".*\"@mvnHash = \"${newmvnhash}\"@" default.nix
 
 echo "$pname updated: $current -> $latest"

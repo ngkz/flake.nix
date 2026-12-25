@@ -17,6 +17,7 @@ flake.nix/
 │   ├── lib/               # Shared, pkgs-dependent functions exposed as `pkgs.ngkz`
 │   └── <package>/         # Each package: default.nix + optional update.sh (package update script)
 └── scripts/               # devshell command scripts and flake update scripts
+    ├── lib/nix-hash.sh    # Shared update-script helpers (fixed-output hash extraction)
     └── ...
 ```
 

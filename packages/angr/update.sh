@@ -5,6 +5,8 @@
 # together with this script when they share a release.
 set -euo pipefail
 
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/scripts/lib/nix-hash.sh"
+
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 pname=angr
@@ -30,7 +32,7 @@ sed -i "0,/hash = \".*\"/s@hash = \".*\"@hash = \"$newhash\"@" default.nix
 # placeholder, then build to capture the real hash from the mismatch error.
 placeholder="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 sed -i "/inherit src;/{n;s@hash = \".*\";@hash = \"$placeholder\";@}" default.nix
-newhash=$(nix build --no-link "../..#$pname" 2>&1 | sed -n "s/.*got:\s*\(.*\)/\1/p" || true)
+newhash=$(build_fixed_output_hash "$pname" "../..#$pname")
 sed -i "s@hash = \"$placeholder\";@hash = \"$newhash\";@" default.nix
 
 echo "$pname updated: $current -> $latest"

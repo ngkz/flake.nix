@@ -17,7 +17,7 @@ fi
 
 sdist_url=$(jq -r --arg version "$latest" \
     '.releases[$version][] | select(.packagetype == "sdist") | .url' <<<"$json")
-newhash=$(nix hash to-sri --type sha256 "$(nix-prefetch-url --type sha256 "$sdist_url" 2>/dev/null)")
+newhash=$(nix hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url --type sha256 "$sdist_url" 2>/dev/null)")
 
 sed -i "s/version = \"$current\"/version = \"$latest\"/" default.nix
 sed -i "s@hash = \"sha256-.*\"@hash = \"$newhash\"@" default.nix

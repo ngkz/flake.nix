@@ -45,7 +45,7 @@ fi
 
 src_hash=$(nix-prefetch-github --json "$owner" "$repo" --rev "$latest_tag" | jq -er .hash)
 fw_hash=$(nix-prefetch-github --json "$owner" "$fw_repo" --rev "$fw_rev" | jq -er .hash)
-fw_kernel_hash=$(nix hash to-sri --type sha256 "$(
+fw_kernel_hash=$(nix hash convert --hash-algo sha256 --to sri "$(
     nix-prefetch-url \
         "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-$fw_kernel_version.tar.gz" 2>&1 |
         tail -1

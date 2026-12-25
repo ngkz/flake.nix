@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/scripts/lib/nix-hash.sh"
+
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 pname=crosvm
@@ -26,7 +28,7 @@ sed -i "s@hash = \".*\"@hash = \"$newhash\"@" default.nix
 
 sed -i 's/cargoHash = ".*";/cargoHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";/' default.nix
 
-out=$(nix build --no-link "../..#$pname" 2>&1 | sed -n "s/.*got:\s*\(.*\)/\1/p" || true)
+out=$(build_fixed_output_hash "$pname" "../..#$pname")
 sed -i "s@cargoHash = \".*\";@cargoHash = \"$out\";@" default.nix
 
 echo "$pname updated: $current_rev -> $latest_rev ($new_version)"

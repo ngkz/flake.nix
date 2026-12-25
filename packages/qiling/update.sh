@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/scripts/lib/nix-hash.sh"
+
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 pname=qiling
@@ -15,7 +17,7 @@ if [[ $current == "$latest" ]]; then
 fi
 
 sed -i "s/version = \"$current\"/version = \"$latest\"/" default.nix
-newhash=$(nix build --no-link "../..#${pname}" 2>&1 | sed -n "s/.*got:\s*\(.*\)/\1/p" || true)
+newhash=$(build_fixed_output_hash "$pname" "../..#${pname}")
 sed -i "s@\(sha256\|hash\) = \".*\"@hash = \"$newhash\"@" default.nix
 
 echo "$pname updated: $current -> $latest"

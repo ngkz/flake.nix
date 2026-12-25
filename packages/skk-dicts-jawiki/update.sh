@@ -14,7 +14,7 @@ latest="${tag#v}"
 download_url=$(jq -r '.assets[] | select(.name=="SKK-JISYO.jawiki") | .browser_download_url' <<<"$release")
 digest=$(jq -r '.assets[] | select(.name=="SKK-JISYO.jawiki") | .digest' <<<"$release")
 hash="${digest#sha256:}"
-hash_full=$(nix hash to-sri --type sha256 "$hash")
+hash_full=$(nix hash convert --hash-algo sha256 --to sri "$hash")
 
 if [[ "$current" == "$latest" ]]; then
     echo "$pname is up-to-date"

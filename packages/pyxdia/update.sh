@@ -27,10 +27,10 @@ release_url="https://github.com/$owner/$repo/releases/download/v$latest"
 # sdist hash: prefetch the real sdist URL from PyPI; the bytes are identical to
 # what fetchPypi's mirror resolves to.
 sdist_url=$(echo "$json" | jq -r --arg v "$latest" '.releases[$v][] | select(.packagetype=="sdist") | .url')
-src_hash=$(nix hash to-sri --type sha256 "$(nix-prefetch-url --type sha256 "$sdist_url" 2>/dev/null)")
+src_hash=$(nix hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url --type sha256 "$sdist_url" 2>/dev/null)")
 
-zip_hash=$(nix hash to-sri --type sha256 "$(nix-prefetch-url --type sha256 "$release_url/xdia.zip" 2>/dev/null)")
-ldr_hash=$(nix hash to-sri --type sha256 "$(nix-prefetch-url --type sha256 "$release_url/xdialdr.tar.xz" 2>/dev/null)")
+zip_hash=$(nix hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url --type sha256 "$release_url/xdia.zip" 2>/dev/null)")
+ldr_hash=$(nix hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url --type sha256 "$release_url/xdialdr.tar.xz" 2>/dev/null)")
 
 sed -i "s/version = \"$current\"/version = \"$latest\"/" default.nix
 

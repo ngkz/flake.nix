@@ -63,7 +63,7 @@ fi
 # revision is the tag or the pinned commit, so read it back.
 rev=$(sed -nE 's/^  rev = "([^"]*)";/\1/p' packages/minipro-rs/src.nix)
 src_hash=$(
-    nix hash to-sri --type sha256 \
+    nix hash convert --hash-algo sha256 --to sri \
         "$(nix-prefetch-url --unpack "https://gitlab.com/api/v4/projects/${project}/repository/archive.tar.gz?sha=${rev}")"
 )
 update_attr packages/minipro-rs/src.nix hash "$src_hash"
@@ -85,11 +85,16 @@ for attr in minipro-rs-cli minipro-rs-tui minipro-rs-gui; do
             cat "$log"
             exit 1
         fi
-        got=$(grep -oE 'got: sha256-[A-Za-z0-9+/=]*' "$log" | sed -n 1p | cut -d' ' -f2)
+        # The `specified:`/`got:` labels are space-padded.
+        got=$(sed -nE 's,^[[:space:]]*got:[[:space:]]*(sha256-[^[:space:]]+).*,\1,p' "$log" | sed -n 1p)
         # Only the mismatch message names the failing derivation: the log also
         # lists derivations that built fine.
-        failed=$(grep -oE "hash mismatch in fixed-output derivation '[^']+" "$log" |
-            sed -nE 's,.*/nix/store/[^-]+-(.*)\.drv,\1,p' | sed -n 1p)
+        failed=$(sed -nE "s,^.*hash mismatch in fixed-output derivation .*/nix/store/[^-]+-(.*)\.drv.*,\1,p" "$log" | sed -n 1p)
+        if [[ -z ${got} || -z ${failed} ]]; then
+            echo "error: ${attr}: fixed-output hash mismatch without usable message" >&2
+            cat "$log"
+            exit 1
+        fi
         if [[ ${failed} == minipro-rs-cli-*-vendor* ]]; then
             file=packages/minipro-rs/cli.nix
             hashattr=cargoHash

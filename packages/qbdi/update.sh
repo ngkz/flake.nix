@@ -35,7 +35,7 @@ llvm_cmake_hash=$(printf '%s\n' "$llvm_hashes" | sed -n '1p')
 llvm_source_hash=$(printf '%s\n' "$llvm_hashes" | sed -n '2p')
 
 hash_to_sri() {
-    nix hash to-sri --type sha256 "$1"
+    nix hash convert --hash-algo sha256 --to sri "$1"
 }
 
 sed -i "s/^  version = \"$current\";/  version = \"$latest\";/" default.nix
