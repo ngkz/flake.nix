@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "angr-data";
-  version = "0.3.0";
+  version = "0.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "angr-data";
     tag = "v${version}";
-    hash = "sha256-Y1NZa/M/oZZh6m2CwBq9NGxPE7p4HZuqqaH9fm9ywJo=";
+    hash = "sha256-gBG9AQU81lz0ZQtZcZYdovbimUrNTSYiYGCMvh0HzWA=";
   };
 
   build-system = [ setuptools ];

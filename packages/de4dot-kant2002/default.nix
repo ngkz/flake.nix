@@ -7,13 +7,13 @@
 }:
 buildDotnetModule {
   pname = "de4dot-kant2002";
-  version = "3.3.0-unstable-2026-12-02";
+  version = "3.3.0-unstable-2026-12-26";
 
   src = fetchFromGitHub {
     owner = "kant2002";
     repo = "de4dot";
-    rev = "d46cdf709bccedfd7f51fa49231fc949ad25535e";
-    hash = "sha256-ny7uYPwo0K/Gah/mShKogDJMLZY3UwydSZDQmBRu5zY=";
+    rev = "01550af552a3fd9b9ffcfc8963d7668dfbcf1c0b";
+    hash = "sha256-jeIFOCVH0uh8WW8IKQ80Kk66Bn5GCikt+xSr8ZN2jcI=";
   };
 
   projectFile = "de4dot/de4dot.csproj";

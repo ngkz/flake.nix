@@ -100,8 +100,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "bata24";
     repo = "gef";
-    rev = "c2f5606c7d8fa4184987f498d6e88ffdbe49a857";
-    hash = "sha256-lSay7RVygnlFEgGghpiE68bVMzLGqF/c8c10rDPctN8=";
+    rev = "d03599c7e58f5f1bb2f0139e6c150fb28da6a59f";
+    hash = "sha256-PvBkU6NaIXMsPGkD7P3jhfy9RD2OLRH8+OXWPlgSUyk=";
   };
 
   dontBuild = true;

@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "archinfo";
-  version = "10.0.9";
+  version = "10.0.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "archinfo";
     tag = "v${version}";
-    hash = "sha256-Sk5Y7xBMlQvbPa5G2FwBz263KuTciGZZ1HdMHj8lFVI=";
+    hash = "sha256-eiQPiEV8NH98Ikf94jBSKv6++j+wEL1mfZRxSicwVUE=";
   };
 
   build-system = [ setuptools ];

@@ -72,19 +72,19 @@ buildPythonPackage rec {
     '';
   });
   pname = "angr";
-  version = "10.0.9";
+  version = "10.0.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "angr";
     tag = "v${version}";
-    hash = "sha256-lrNWi6cAAcNJU3bITTEUqdI3l9RGBQ3eX6dve4UsH3s=";
+    hash = "sha256-7cAD0b06S/QtKEJDAdNaADjDhTRxdrRMDqq1dIbILLo=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit src;
-    hash = "sha256-d7pYh9fQzvL2VB3OrcYXjjTETq66iQzzuHe+8CNq84w=";
+    hash = "sha256-yv4pGGIh8HimaD2hHU5/u6GNtJPIVd7X228EL5uvy9Y=";
   };
 
   # Relax pinned versions nixpkgs doesn't carry at the exact pin:

@@ -19,7 +19,7 @@
 
 buildPythonPackage rec {
   pname = "pyvex";
-  version = "10.0.9";
+  version = "10.0.10";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -27,7 +27,7 @@ buildPythonPackage rec {
     repo = "pyvex";
     tag = "v${version}";
     fetchSubmodules = true;
-    hash = "sha256-P7dkitIm0G0pRWZRkFLeHQQ9olXyfW9pZ6+VPt2myrs=";
+    hash = "sha256-eLtOB729MWpQtpMQptuV2FKWmotmrxG7X+9qvkeMOow=";
   };
 
   build-system = [
