@@ -15,14 +15,14 @@
 
 buildPythonApplication rec {
   pname = "ghidra-rpc";
-  version = "0.3.0";
+  version = "0.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cellebrite-labs";
     repo = "ghidra-rpc";
     tag = "v${version}";
-    hash = "sha256-ROUMyuXEz1RowyTRaTNKaOfMJt41xnPLx0O11WXUT0I=";
+    hash = "sha256-DE9GUuM3gBR68Dx3ANU3L5fGy3wrrfKguDM+BkuL5PA=";
   };
 
   build-system = [ hatchling ];
